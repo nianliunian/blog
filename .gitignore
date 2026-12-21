@@ -1,0 +1,46 @@
+# build output
+dist/
+server/
+.astro/
+coverage/
+test-results/
+tmp/
+
+# generated mermaid diagrams (built by prebuild script)
+public/mermaid-generated/
+public/generated/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# environment variables
+.env
+.env.production
+.env.local
+
+# trae cache
+.trae
+
+# translation cache
+.cache/
+
+# macOS
+.DS_Store
+
+# debug artifacts
+artifacts/
+
+# Logger output
+.logs/
+
+# Local pnpm cache (the repository uses npm/package-lock.json)
+.pnpm-store/
+
+output/
+__pycache__

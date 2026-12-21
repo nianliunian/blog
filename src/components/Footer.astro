@@ -1,0 +1,18 @@
+---
+import { getSiteConfig, getLayoutConfig } from '../config/loaders';
+import { alignToTextClass } from '../lib/ui/alignment';
+
+const siteConfig = getSiteConfig();
+const layoutConfig = getLayoutConfig();
+const today = new Date();
+
+// Get footer alignment from config
+const footerAlignClass = alignToTextClass(layoutConfig.alignment.footerAlign);
+---
+
+<footer class="py-8 mt-auto border-t border-zinc-200 dark:border-zinc-800">
+  <div class={`container mx-auto px-4 ${footerAlignClass} text-zinc-500 max-w-4xl`}>
+    &copy; {today.getFullYear()}
+    {siteConfig.siteName}. {siteConfig.copyrightText}
+  </div>
+</footer>

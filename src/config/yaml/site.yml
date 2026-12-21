@@ -1,0 +1,22 @@
+# Site-wide Configuration
+# This file contains global settings for the entire blog site
+
+# Site identity
+siteName: 'Yuanle Liu'
+title: 'Yuanle Liu'
+description: 'A minimal Astro blog'
+author: 'Yuanle Liu'
+
+# Copyright information
+copyrightYear: 2025
+copyrightText: 'All rights reserved.'
+
+# Language and localization
+defaultLanguage: 'en'
+dateFormat: 'YYYY-MM-DD'
+
+# SEO and feeds
+enableSitemap: true
+
+# Social meta defaults
+socialImage: 'placeholder-social.jpg'

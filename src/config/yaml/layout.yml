@@ -1,0 +1,73 @@
+# Layout Configuration
+# Container, sidebar, and layout mode settings
+
+# Container settings
+container:
+  # Maximum width of main content area
+  width: '72rem' # 1152px, equivalent to max-w-6xl
+  # Horizontal padding (responsive)
+  paddingX:
+    mobile: '1rem' # 16px, equivalent to px-4
+    tablet: '1rem'
+    desktop: '1rem'
+
+# Layout mode for article pages
+# Options: "centered" (single column), "rightSidebar", "leftSidebar"
+layoutMode: 'rightSidebar'
+
+# Sidebar configuration (applies when layoutMode includes sidebar)
+sidebar:
+  enabled: true
+  position: 'right' # Options: "left", "right"
+  width: '18rem' # 288px
+  sticky: true
+  gap: '3rem' # Gap between content and sidebar (48px, lg:gap-12)
+
+# Table of Contents configuration
+toc:
+  enabled: true
+  position: 'left' # Options: "left", "right", "inline"
+  # Mobile behavior: "drawer" (floating), "inline" (in content), "hidden"
+  mobileBehavior: 'drawer'
+  defaultOpen: false
+  # Offset from top when sticky (in pixels, will be dynamically calculated)
+  offset: 96
+
+# Alignment settings
+alignment:
+  # Header alignment
+  headerAlign: 'left' # Options: "left", "center"
+  # Footer alignment
+  footerAlign: 'center' # Options: "left", "center"
+  # Post metadata alignment
+  postMetaAlign: 'left' # Options: "left", "center"
+
+# Common Links Sidebar configuration (for home page)
+commonLinks:
+  enabled: true
+  position: 'left' # Options: "left", "right", "off"
+  title: '常用链接'
+  links:
+    - label: 'Prhub'
+      href: 'https://prhub.com.cn/'
+      description: '聚焦代码变化背后的讨论、风险与演进方向'
+      newTab: true
+    - label: 'Awesome-ML-SYS-Tutorial'
+      href: 'https://github.com/zhaochenyang20/Awesome-ML-SYS-Tutorial/tree/main'
+      description: 'RL Infra 学习资料'
+      newTab: true
+    - label: 'Blog | LMSYS org'
+      href: 'https://lmsys.org/blog/'
+      description: 'AI Infra 系列博客'
+      newTab: true
+    - label: 'How to Scale Your Model'
+      href: 'https://jax-ml.github.io/scaling-book/'
+      description: 'A Systems View of LLMs on TPUs'
+    - label: 'Modern GPU Programming For MLSys'
+      href: 'https://mlc.ai/modern-gpu-programming-for-mlsys/zh/index.html'
+      description: '面向机器学习系统的现代 GPU 编程'
+      newTab: true
+    - label: 'Compiler Explorer'
+      href: 'https://godbolt.org/'
+      description: 'Online environment of C/C++'
+      newTab: true

@@ -1,0 +1,107 @@
+---
+export interface Props {
+  targetSelector?: string;
+  hasCompanionAction?: boolean;
+}
+
+const { targetSelector = '[data-article]', hasCompanionAction = false } = Astro.props;
+---
+
+<button
+  type="button"
+  class="scroll-up-top-button fixed z-40 inline-flex h-12 w-12 items-center justify-center rounded-full border border-zinc-200 bg-neutral-50/92 text-zinc-900 shadow-lg backdrop-blur-sm transition data-[visible=false]:pointer-events-none data-[visible=false]:translate-y-2 data-[visible=false]:opacity-0 data-[visible=true]:opacity-100 dark:border-zinc-800 dark:bg-zinc-900/88 dark:text-zinc-100 lg:h-auto lg:w-auto lg:gap-2 lg:px-4 lg:py-2 lg:-translate-x-1/2 lg:data-[visible=false]:-translate-y-2"
+  data-scroll-up-top-button
+  data-target-selector={targetSelector}
+  data-visible="false"
+  style={`--scroll-up-offset: ${hasCompanionAction ? 'calc(var(--mobile-fab-size) + var(--mobile-fab-gap))' : '0px'};`}
+  aria-label="回到文章顶部"
+>
+  <span aria-hidden="true" class="text-lg leading-none">↑</span>
+  <span class="sr-only">回到顶部</span>
+  <span aria-hidden="true" class="hidden lg:inline">回到顶部</span>
+</button>
+
+<script>
+  const button = document.querySelector('[data-scroll-up-top-button]') as HTMLButtonElement | null;
+  const targetSelector = button?.dataset.targetSelector || '[data-article]';
+  const article = document.querySelector(targetSelector) as HTMLElement | null;
+  const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  if (!button || !article) {
+    if (button) button.dataset.visible = 'false';
+  } else {
+    let articleTop = 0;
+    let lastScrollY = window.scrollY;
+    let ticking = false;
+
+    const getHeaderOffset = (): number => {
+      const headerHeightStr = getComputedStyle(document.documentElement).getPropertyValue(
+        '--site-header-height',
+      );
+      return parseFloat(headerHeightStr) || 0;
+    };
+
+    const getPageTopGap = (): number => {
+      const pageGapStr = getComputedStyle(document.documentElement).getPropertyValue(
+        '--page-space-top',
+      );
+      return parseFloat(pageGapStr) || 0;
+    };
+
+    const getStickyOffset = (): number => getHeaderOffset() + getPageTopGap();
+
+    const updateArticleTop = () => {
+      const rect = article.getBoundingClientRect();
+      articleTop = rect.top + window.scrollY;
+    };
+
+    const setVisible = (visible: boolean) => {
+      button.dataset.visible = visible ? 'true' : 'false';
+    };
+
+    const updateVisibility = () => {
+      const currentScrollY = window.scrollY;
+      const delta = currentScrollY - lastScrollY;
+      const meaningfulDelta = Math.abs(delta) >= 6;
+
+      if (currentScrollY <= articleTop + 140) {
+        setVisible(false);
+      } else if (meaningfulDelta) {
+        setVisible(delta < 0);
+      }
+
+      lastScrollY = currentScrollY;
+      ticking = false;
+    };
+
+    const requestUpdate = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(updateVisibility);
+    };
+
+    const scrollToArticleTop = () => {
+      const targetTop = Math.max(0, articleTop - getStickyOffset());
+      window.scrollTo({ top: targetTop, behavior: reducedMotionQuery.matches ? 'auto' : 'smooth' });
+    };
+
+    updateArticleTop();
+    updateVisibility();
+
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('resize', () => {
+      updateArticleTop();
+      requestUpdate();
+    });
+    window.addEventListener(
+      'load',
+      () => {
+        updateArticleTop();
+        updateVisibility();
+      },
+      { once: true },
+    );
+
+    button.addEventListener('click', scrollToArticleTop);
+  }
+</script>
