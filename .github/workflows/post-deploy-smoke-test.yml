@@ -18,7 +18,7 @@ jobs:
     env:
       # workflow_run 不能直接拿到上一个 workflow 的 deploy step page_url 输出，
       # 因此使用固定站点 URL（符合你的 fallback 要求）
-      SITE_URL: ${{ vars.SITE_URL || 'https://yuanlehome.github.io/blog' }}
+      SITE_URL: ${{ vars.SITE_URL || 'https://nianliunian.github.io/blog' }}
 
     steps:
       - name: Smoke test (online)
@@ -86,12 +86,12 @@ jobs:
             exit 1
           fi
 
-          # 稳定文章页：优先 flashattention，否则退化为只验证首页
-          if curl_check "${SITE_URL}${PREFIX}/flashattention/" > /dev/null 2>&1; then
-            article_html="$(curl_check "${SITE_URL}${PREFIX}/flashattention/")"
-            grep -q "FlashAttention" <<<"${article_html}"
+          # 稳定内容页：保留的 Scaling Book 章节
+          if curl_check "${SITE_URL}${PREFIX}/scaling-book/03-sharding/" > /dev/null 2>&1; then
+            article_html="$(curl_check "${SITE_URL}${PREFIX}/scaling-book/03-sharding/")"
+            grep -q "分片矩阵" <<<"${article_html}"
           else
-            echo "Skip article assertion (flashattention not present at this prefix)"
+            echo "Skip article assertion (scaling-book chapter not present at this prefix)"
           fi
 
           echo "✅ Post-deploy smoke test passed."

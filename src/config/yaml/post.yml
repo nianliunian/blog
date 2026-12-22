@@ -47,16 +47,16 @@ relatedPosts:
 
 # Comments system
 comments:
-  enable: true
-  defaultEnabled: true
+  enable: false
+  defaultEnabled: false
   provider: 'giscus'
 
   # Giscus configuration
   giscus:
-    repo: 'yuanlehome/blog'
-    repoId: 'R_kgDOQu2Jjw'
+    repo: 'nianliunian/blog'
+    repoId: ''
     category: 'General'
-    categoryId: 'DIC_kwDOQu2Jj84C0QDN'
+    categoryId: ''
     mapping: 'pathname'
     strict: '0'
     reactionsEnabled: '1'

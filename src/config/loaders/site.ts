@@ -15,10 +15,10 @@ import siteConfigData from '../yaml/site.yml';
  * Site configuration schema
  */
 export const siteConfigSchema = z.object({
-  siteName: z.string().min(1).default('Yuanle Liu'),
-  title: z.string().min(1).default('Yuanle Liu'),
-  description: z.string().default('A minimal Astro blog'),
-  author: z.string().default('Yuanle Liu'),
+  siteName: z.string().min(1).default('nianliunian'),
+  title: z.string().min(1).default('nianliunian'),
+  description: z.string().default(''),
+  author: z.string().default('nianliunian'),
 
   copyrightYear: z.number().default(new Date().getFullYear()),
   copyrightText: z.string().default('All rights reserved.'),
@@ -37,10 +37,10 @@ export type SiteConfig = z.infer<typeof siteConfigSchema>;
  * Default site configuration
  */
 export const defaultSiteConfig: SiteConfig = {
-  siteName: 'Yuanle Liu',
-  title: 'Yuanle Liu',
-  description: 'A minimal Astro blog',
-  author: 'Yuanle Liu',
+  siteName: 'nianliunian',
+  title: 'nianliunian',
+  description: '',
+  author: 'nianliunian',
   copyrightYear: new Date().getFullYear(),
   copyrightText: 'All rights reserved.',
   defaultLanguage: 'en',

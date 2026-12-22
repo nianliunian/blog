@@ -89,10 +89,10 @@ export type RelatedPosts = z.infer<typeof relatedPostsSchema>;
  * Giscus configuration schema
  */
 export const giscusConfigSchema = z.object({
-  repo: z.string().default('yuanlehome/blog'),
-  repoId: z.string().default('R_kgDOQu2Jjw'),
+  repo: z.string().default('nianliunian/blog'),
+  repoId: z.string().default(''),
   category: z.string().default('General'),
-  categoryId: z.string().default('DIC_kwDOQu2Jj84C0QDN'),
+  categoryId: z.string().default(''),
   mapping: z.string().default('pathname'),
   strict: z.string().default('0'),
   reactionsEnabled: z.string().default('1'),
@@ -194,10 +194,10 @@ export const defaultPostConfig: PostConfig = {
     defaultEnabled: true,
     provider: 'giscus',
     giscus: {
-      repo: 'yuanlehome/blog',
-      repoId: 'R_kgDOQu2Jjw',
+      repo: 'nianliunian/blog',
+      repoId: '',
       category: 'General',
-      categoryId: 'DIC_kwDOQu2Jj84C0QDN',
+      categoryId: '',
       mapping: 'pathname',
       strict: '0',
       reactionsEnabled: '1',

@@ -15,7 +15,7 @@ import rehypeExternalLinks from './src/lib/markdown/rehypeExternalLinks';
 import rehypeLocalizedFootnotes from './src/lib/markdown/rehypeLocalizedFootnotes';
 
 const siteBase = process.env.SITE_BASE ?? (process.env.NODE_ENV === 'production' ? '/blog' : '/');
-const siteUrl = process.env.SITE_URL ?? 'https://yuanlehome.github.io/blog/';
+const siteUrl = process.env.SITE_URL ?? 'https://nianliunian.github.io/blog/';
 const externalLinkOptions = { target: '_blank', rel: ['noopener', 'noreferrer'] };
 
 // https://astro.build/config

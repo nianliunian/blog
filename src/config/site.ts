@@ -6,7 +6,7 @@ const defaultBase = stringFromEnv(
 );
 const normalizedBase = defaultBase?.startsWith('/') ? defaultBase : `/${defaultBase ?? ''}`;
 
-export const siteUrl = stringFromEnv('SITE_URL', 'https://yuanlehome.github.io/blog/');
+export const siteUrl = stringFromEnv('SITE_URL', 'https://nianliunian.github.io/blog/');
 export const siteBase = normalizedBase || '/';
 
 export const siteConfig = {

@@ -183,13 +183,13 @@ jobs:
           fi
 
           # Article/content page
-          article_path="/flashattention/"
+          article_path="/scaling-book/03-sharding/"
           article_url="${BASE_URL}${PREFIX}${article_path}"
           article_ok="false"
 
           if exists_dir "${article_path}"; then
             article_html="$(curl_check "${article_url}")"
-            grep -q "FlashAttention" <<<"${article_html}"
+            grep -q "分片矩阵" <<<"${article_html}"
             article_ok="true"
           else
             cand="$(find "dist${PREFIX}" -type f -name "*.html" \

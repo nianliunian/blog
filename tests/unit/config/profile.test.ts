@@ -30,7 +30,7 @@ describe('Profile Configuration', () => {
       config.socialLinks.forEach((link) => {
         expect(link.name).toBeDefined();
         expect(link.url).toBeDefined();
-        expect(link.url).toMatch(/^https?:\/\//);
+        expect(link.url).toMatch(/^(https?:\/\/|mailto:)/);
       });
     });
   });

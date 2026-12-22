@@ -44,7 +44,7 @@ alignment:
 
 # Common Links Sidebar configuration (for home page)
 commonLinks:
-  enabled: true
+  enabled: false
   position: 'left' # Options: "left", "right", "off"
   title: '常用链接'
   links:

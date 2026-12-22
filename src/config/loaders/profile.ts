@@ -70,8 +70,8 @@ export type Journey = z.infer<typeof journeySchema>;
  * Profile configuration schema
  */
 export const profileConfigSchema = z.object({
-  name: z.string().min(1).default('Yuanle Liu'),
-  bio: z.string().default('A passionate developer'),
+  name: z.string().min(1).default('nianliunian'),
+  bio: z.string().default(''),
   socialLinks: z.array(socialLinkSchema).default([]),
   whatIDo: whatIDoSchema,
   techStack: techStackSchema,
@@ -84,8 +84,8 @@ export type ProfileConfig = z.infer<typeof profileConfigSchema>;
  * Default profile configuration
  */
 export const defaultProfileConfig: ProfileConfig = {
-  name: 'Yuanle Liu',
-  bio: 'A passionate developer',
+  name: 'nianliunian',
+  bio: '',
   socialLinks: [],
   whatIDo: {
     title: 'What I Do',

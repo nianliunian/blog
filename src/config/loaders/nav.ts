@@ -45,7 +45,7 @@ export type NavTheme = z.infer<typeof navThemeSchema>;
  */
 export const navConfigSchema = z.object({
   header: z.object({
-    brandText: z.string().min(1).default('Yuanle Liu'),
+    brandText: z.string().min(1).default('nianliunian'),
     brandLogo: z.string().optional(),
     menuItems: z.array(navMenuItemSchema).default([]),
   }),
@@ -59,7 +59,7 @@ export type NavConfig = z.infer<typeof navConfigSchema>;
  */
 export const defaultNavConfig: NavConfig = {
   header: {
-    brandText: 'Yuanle Liu',
+    brandText: 'nianliunian',
     brandLogo: undefined,
     menuItems: [
       { label: 'Home', href: '/', isExternal: false },

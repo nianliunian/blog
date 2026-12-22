@@ -14,7 +14,7 @@ import ReadingProgress from '../components/ReadingProgress.astro';
 import FloatingActionStack from '../components/FloatingActionStack.astro';
 import ScrollUpTopButton from '../components/ScrollUpTopButton.astro';
 import { getDisplayDates } from '../lib/content/dates';
-import { getLayoutConfig } from '../config/loaders';
+import { getLayoutConfig, getPostConfig } from '../config/loaders';
 import { alignToTextClass, alignToJustifyClass, alignToItemsClass } from '../lib/ui/alignment';
 import Tag from '../components/Tag.astro';
 import { buildTagIndex } from '../lib/content/tags';
@@ -38,7 +38,10 @@ const hasToc = tocHeadings.length > 0;
 const stats = getReadingTime(post.body);
 const { prev, next } = findPrevNext(all, post.slug);
 const related = findRelated(all, post);
-const commentsEnabled = post.data.comments ?? true;
+const postConfig = getPostConfig();
+const commentsEnabled =
+  (postConfig.comments.enable ?? true) &&
+  (post.data.comments ?? postConfig.comments.defaultEnabled);
 const dates = getDisplayDates(post.data);
 const effectiveCover = post.data.cover;
 const hasCover = Boolean(effectiveCover);

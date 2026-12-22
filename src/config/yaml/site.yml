@@ -2,13 +2,13 @@
 # This file contains global settings for the entire blog site
 
 # Site identity
-siteName: 'Yuanle Liu'
-title: 'Yuanle Liu'
-description: 'A minimal Astro blog'
-author: 'Yuanle Liu'
+siteName: 'nianliunian'
+title: 'nianliunian'
+description: ''
+author: 'nianliunian'
 
 # Copyright information
-copyrightYear: 2025
+copyrightYear: 2026
 copyrightText: 'All rights reserved.'
 
 # Language and localization
