@@ -205,3 +205,7 @@ npm run test:ci  # check + test + test:e2e + build
 ## 许可证
 
 遵循 [ISC License](LICENSE)。
+
+## 致谢
+本博客，借鉴了下列项目：
+- [blog](https://github.com/yuanlehome/blog)
